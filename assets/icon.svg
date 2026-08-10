@@ -1,0 +1,61 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#1B1F3B"/>
+    <stop offset="100%" stop-color="#0E1117"/>
+  </linearGradient>
+  <linearGradient id="arc" x1="56" y1="56" x2="456" y2="456" gradientUnits="userSpaceOnUse">
+    <stop offset="0%"   stop-color="#7C89F8"/>
+    <stop offset="50%"  stop-color="#4F63F0"/>
+    <stop offset="100%" stop-color="#3B4FD8"/>
+  </linearGradient>
+</defs>
+
+<!-- Background rounded square -->
+<rect width="512" height="512" rx="108" fill="url(#bg)"/>
+
+<!-- Subtle inner glow overlay -->
+<rect width="512" height="256" rx="108" fill="#4F63F0" opacity="0.04"/>
+
+<!-- Ring track (barely visible) -->
+<circle cx="256" cy="256" r="198"
+  fill="none"
+  stroke="rgba(255,255,255,0.05)"
+  stroke-width="22"/>
+
+<!-- Progress arc 300°
+     Circumference = 2π×198 = 1243.9
+     300° = 1036.6   gap = 207.3
+     rotate(-90) → starts at 12 o'clock, clockwise
+     Gap falls at lower-left (~7–8 o'clock position)
+-->
+<circle cx="256" cy="256" r="198"
+  fill="none"
+  stroke="url(#arc)"
+  stroke-width="22"
+  stroke-linecap="round"
+  stroke-dasharray="1037 208"
+  transform="rotate(-90 256 256)"/>
+
+<!-- Arc start-cap dot at top (12 o'clock) -->
+<circle cx="256" cy="58" r="10" fill="#7C89F8"/>
+
+<!-- T lettermark — precise geometric path
+     T width:  216px  (148 → 364)  centered at 256 ✓
+     T height: 196px  (158 → 354)  centered at 256 ✓
+     H-bar: y 158–202  (44px tall)
+     V-bar: x 234–278  (44px wide), y 158–354
+-->
+<path d="
+  M 148 158
+  L 364 158
+  L 364 202
+  L 278 202
+  L 278 354
+  L 234 354
+  L 234 202
+  L 148 202
+  Z
+" fill="white"/>
+
+</svg>
